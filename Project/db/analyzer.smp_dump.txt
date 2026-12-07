@@ -1,0 +1,14 @@
+
+State Machine - |analyzer|la_board:L|logic_analyzer_core:C|capture_fsm:u_cap_fsm|y_Q
+Name y_Q.S_DONE y_Q.S_CAPTURE y_Q.S_WAIT_TRIG y_Q.S_IDLE 
+y_Q.S_IDLE 0 0 0 0 
+y_Q.S_WAIT_TRIG 0 0 1 1 
+y_Q.S_CAPTURE 0 1 0 1 
+y_Q.S_DONE 1 0 0 1 
+
+State Machine - |analyzer|scope_final:S|scope_core:U|trig_capture:B|state
+Name state.11 state.10 state.01 state.00 
+state.00 0 0 0 0 
+state.01 0 0 1 1 
+state.10 0 1 0 1 
+state.11 1 0 0 1 

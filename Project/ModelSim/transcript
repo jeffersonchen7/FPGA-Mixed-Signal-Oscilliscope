@@ -1,0 +1,146 @@
+# do tb_frame.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Start time: 19:16:04 on Dec 03,2026
+# vlog ../adc_ltc2308.v ../analog_capture.v ../analog_core.v ../analog_ram.v ../analog_scope.v ../analog_trace.v ../analog_trigger.v ../analyzer.v ../axes.v ../bin2bcd.v ../cal_correct.v ../cal_plot.v ../calibrate.v ../cursor_ctl.v ../digital_trace.v ../font_rom.v ../hex7seg.v ../la_bcd.v ../la_capture.v ../la_core.v ../level_adjust.v ../logic_analyzer.v ../measure.v ../pwm_dac.v ../scope_core.v ../scope_m2.v ../test_wave.v ../trig_capture.v ../ui_text.v ../vga_timing.v 
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# -- Compiling module adc_ltc2308
+# -- Compiling module analog_capture
+# -- Compiling module analog_core
+# -- Compiling module analog_ram
+# -- Compiling module analog_scope
+# -- Compiling module analog_trace
+# -- Compiling module analog_trigger
+# -- Compiling module analyzer
+# -- Compiling module axes
+# -- Compiling module bin2bcd
+# -- Compiling module cal_correct
+# -- Compiling module cal_plot
+# -- Compiling module calibrate
+# -- Compiling module cursor_ctl
+# -- Compiling module digital_trace
+# -- Compiling module font_rom
+# -- Compiling module hex7seg
+# -- Compiling module la_bcd
+# -- Compiling module la_capture
+# -- Compiling module la_core
+# -- Compiling module level_adjust
+# -- Compiling module top
+# -- Compiling module logic_analyzer_core
+# -- Compiling module rate_divider
+# -- Compiling module sync_2ff
+# -- Compiling module trigger_unit
+# -- Compiling module capture_fsm
+# -- Compiling module ram_8kx8
+# -- Compiling module test_gen
+# -- Compiling module live_timer
+# -- Compiling module measure
+# -- Compiling module pwm_dac
+# -- Compiling module scope_core
+# -- Compiling module scope_m2
+# -- Compiling module test_wave
+# -- Compiling module trig_capture
+# -- Compiling module ui_text
+# -- Compiling module vga_timing
+# 
+# Top level modules:
+# 	analog_scope
+# 	analyzer
+# 	top
+# 	scope_m2
+# End time: 19:16:04 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Start time: 19:16:04 on Dec 03,2026
+# vlog afe_model.v ltc2308_model.v tb_adc.v tb_calibrate.v tb_capture.v tb_controls.v tb_core.v tb_correct.v tb_frame.v tb_logic_analyzer.v tb_measure.v tb_pwm.v tb_scope.v tb_trigger.v 
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# -- Compiling module afe_model
+# -- Compiling module ltc2308_model
+# -- Compiling module tb_adc
+# -- Compiling module tb_calibrate
+# -- Compiling module tb_capture
+# -- Compiling module tb_controls
+# -- Compiling module tb_core
+# -- Compiling module tb_correct
+# -- Compiling module tb_frame
+# -- Compiling module tb_logic_analyzer
+# -- Compiling module tb_measure
+# -- Compiling module tb_pwm
+# -- Compiling module tb_scope
+# -- Compiling module tb_trigger
+# 
+# Top level modules:
+# 	tb_adc
+# 	tb_calibrate
+# 	tb_capture
+# 	tb_controls
+# 	tb_core
+# 	tb_correct
+# 	tb_frame
+# 	tb_logic_analyzer
+# 	tb_measure
+# 	tb_pwm
+# 	tb_scope
+# 	tb_trigger
+# End time: 19:16:05 on Dec 03,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim work.tb_frame -Lf 220model -Lf altera_mf_ver -Lf verilog 
+# Start time: 19:16:05 on Dec 03,2026
+# Loading work.tb_frame
+# Loading work.analyzer
+# Loading work.level_adjust
+# Loading work.scope_core
+# Loading work.adc_ltc2308
+# Loading work.cal_correct
+# Loading work.test_wave
+# Loading work.analog_trigger
+# Loading work.trig_capture
+# Loading work.analog_ram
+# Loading work.calibrate
+# Loading work.pwm_dac
+# Loading work.vga_timing
+# Loading work.analog_trace
+# Loading work.measure
+# Loading work.cal_plot
+# Loading work.test_gen
+# Loading work.live_timer
+# Loading work.la_core
+# Loading work.rate_divider
+# Loading work.sync_2ff
+# Loading work.trigger_unit
+# Loading work.la_capture
+# Loading work.ram_8kx8
+# Loading work.digital_trace
+# Loading work.cursor_ctl
+# Loading work.bin2bcd
+# Loading work.la_bcd
+# Loading work.ui_text
+# Loading work.font_rom
+# Loading work.axes
+# Loading work.hex7seg
+# ** Warning: (vsim-3116) Problem reading symbols from linux-gate.so.1 : can not open ELF file.
+# ** Warning: (vsim-3116) Problem reading symbols from /usr/lib32/libpthread.so.0 : module was loaded at an absolute address.
+# ** Warning: (vsim-3116) Problem reading symbols from /usr/lib32/librt.so.1 : module was loaded at an absolute address.
+# ** Warning: (vsim-3116) Problem reading symbols from /usr/lib32/libdl.so.2 : module was loaded at an absolute address.
+# ** Warning: (vsim-3116) Problem reading symbols from /usr/lib32/libm.so.6 : module was loaded at an absolute address.
+# ** Warning: (vsim-3116) Problem reading symbols from /usr/lib32/libc.so.6 : module was loaded at an absolute address.
+# ** Warning: (vsim-3116) Problem reading symbols from /lib/ld-linux.so.2 : module was loaded at an absolute address.
+# LEDR=0000001001 HEX5..0 page0
+# End time: 19:18:21 on Dec 03,2026, Elapsed time: 0:02:16
+# Errors: 0, Warnings: 7
+# ** Warning: (vish-3116) Problem reading symbols from linux-gate.so.1 : can not open ELF file.
+# ** Warning: (vish-3116) Problem reading symbols from /usr/lib32/libpthread.so.0 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /usr/lib32/libdl.so.2 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /usr/lib32/libm.so.6 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32-deps/x/usr/lib32/libX11.so.6 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32-deps/x/usr/lib32/libXext.so.6 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32-deps/x/usr/lib32/libXft.so.2 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32-deps/x/usr/lib32/libXrender.so.1 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /usr/lib32/librt.so.1 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32/libncurses.so.5 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /usr/lib32/libc.so.6 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /lib/ld-linux.so.2 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32-deps/x/usr/lib32/libxcb.so.1 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32-deps/x/usr/lib32/libexpat.so.1 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32/libtinfo.so.5 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32-deps/x/usr/lib32/libXau.so.6 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32-deps/x/usr/lib32/libXdmcp.so.6 : module was loaded at an absolute address.
+# ** Warning: (vish-3116) Problem reading symbols from /home/kc/intelFPGA_lite/18.1/modelsim_ase/lib32-deps/x/usr/lib32/libz.so.1 : module was loaded at an absolute address.

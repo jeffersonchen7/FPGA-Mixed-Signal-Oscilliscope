@@ -1,0 +1,2 @@
+Info (10281): Verilog HDL Declaration information at analyzer.v(21): object "lh1" differs only in case from object "LH1" in the same scope File: C:/Users/light/Downloads/wetransfer_project_2026-12-04_0328/Project/analyzer.v Line: 21
+Info (10281): Verilog HDL Declaration information at analyzer.v(21): object "lh0" differs only in case from object "LH0" in the same scope File: C:/Users/light/Downloads/wetransfer_project_2026-12-04_0328/Project/analyzer.v Line: 21

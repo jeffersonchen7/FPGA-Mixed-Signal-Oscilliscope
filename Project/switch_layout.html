@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed-Signal Analyzer: switch layout</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d2330; --muted: #5b6473; --line: #dde1e7;
+    --mine: #1f7a4d; --mine-soft: #e3f3ea; --partner: #2457a6; --partner-soft: #e4ecf8;
+    --sel: #8a5a00; --sel-soft: #fbf0d9; --off: #9aa3b0; --chip: #eef0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b; --card: #1b2029; --ink: #e8ebf0; --muted: #a7b0bd; --line: #2c3340;
+      --mine: #5fd39b; --mine-soft: #183126; --partner: #8bb4ff; --partner-soft: #1a2640;
+      --sel: #f0c46a; --sel-soft: #33290f; --off: #7d8696; --chip: #252b36;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 0; }
+  h3 { font-size: 1rem; margin: 18px 0 8px; }
+  p { margin: 6px 0; }
+  .lede { color: var(--muted); margin-bottom: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 18px 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; margin-bottom: 6px; }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+  .tag.mine { background: var(--mine-soft); color: var(--mine); }
+  .tag.partner { background: var(--partner-soft); color: var(--partner); }
+  .tag.sel { background: var(--sel-soft); color: var(--sel); }
+  .how { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .9rem; background: var(--chip); padding: 2px 8px; border-radius: 6px; }
+
+  .board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin: 12px 0 6px; }
+  .sw { border: 1px solid var(--line); border-radius: 8px; padding: 8px 6px 10px; text-align: center; min-height: 128px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .sw .n { font-weight: 700; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+  .sw .lever { width: 18px; height: 34px; border-radius: 5px; border: 2px solid currentColor; position: relative; opacity: .85; }
+  .sw .lever::after { content: ""; position: absolute; left: 2px; right: 2px; height: 12px; border-radius: 3px; background: currentColor; }
+  .sw.up .lever::after { top: 2px; }
+  .sw.down .lever::after { bottom: 2px; }
+  .sw.any .lever::after { top: 9px; opacity: .35; }
+  .sw .f { font-size: .74rem; line-height: 1.25; color: var(--ink); }
+  .sw.mine { color: var(--mine); background: var(--mine-soft); border-color: transparent; }
+  .sw.partner { color: var(--partner); background: var(--partner-soft); border-color: transparent; }
+  .sw.sel { color: var(--sel); background: var(--sel-soft); border-color: transparent; }
+  .sw.unused { color: var(--off); }
+  .sw.unused .f { color: var(--muted); }
+  .board-note { font-size: .8rem; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .9rem; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  td.k { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; white-space: nowrap; }
+  td.same { color: var(--mine); font-weight: 600; white-space: nowrap; }
+  td.moved { color: var(--sel); font-weight: 600; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 820px) {
+    .board { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Switch layout: integrated analyzer (<code>analyzer.sof</code>)</h1>
+  <p class="lede">The 10 switches are shared between my analog scope and my partner's logic analyzer. <b>SW9</b> picks whose switches SW7–0 are; with SW9 up, <b>SW8</b> picks which of my partner's switches. A setting only changes when you <b>flip</b> its switch while it belongs to that side, so moving SW9 or SW8 never changes anything by itself. KEY0 resets both designs.</p>
+
+  <section class="card">
+    <div class="head"><h2>Page A: my scope</h2><span class="tag mine">mine</span><span class="how">SW9 down (SW8 does nothing)</span></div>
+    <p>Every switch is in exactly the same place as on my own build (<code>scope_final.sof</code>) and Milestone 2.</p>
+    <div class="board">
+      <div class="sw sel down"><span class="n">SW9</span><span class="lever"></span><span class="f">down = this page</span></div>
+      <div class="sw unused any"><span class="n">SW8</span><span class="lever"></span><span class="f">not used here</span></div>
+      <div class="sw mine any"><span class="n">SW7</span><span class="lever"></span><span class="f">DAC mode, high bit</span></div>
+      <div class="sw mine any"><span class="n">SW6</span><span class="lever"></span><span class="f">DAC mode, low bit</span></div>
+      <div class="sw mine any"><span class="n">SW5</span><span class="lever"></span><span class="f">up: keys adjust DAC<br>down: trigger level</span></div>
+      <div class="sw mine any"><span class="n">SW4</span><span class="lever"></span><span class="f">×0.1 probe</span></div>
+      <div class="sw mine any"><span class="n">SW3</span><span class="lever"></span><span class="f">up: normal<br>down: auto</span></div>
+      <div class="sw mine any"><span class="n">SW2</span><span class="lever"></span><span class="f">up: falling<br>down: rising</span></div>
+      <div class="sw mine any"><span class="n">SW1</span><span class="lever"></span><span class="f">hold</span></div>
+      <div class="sw mine any"><span class="n">SW0</span><span class="lever"></span><span class="f">up: test triangle<br>down: ADC CH0</span></div>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>Switch</th><th>What it does</th></tr>
+      <tr><td class="k">SW0</td><td>Input. Up = internal test triangle (0–4.064 V); down = the ADC, channel 0 (your signal on ADC_IN0).</td></tr>
+      <tr><td class="k">SW1</td><td>Hold. Up = freeze the current trace.</td></tr>
+      <tr><td class="k">SW2</td><td>Trigger slope. Up = falling edge; down = rising edge.</td></tr>
+      <tr><td class="k">SW3</td><td>Trigger mode. Up = normal (only redraws on a real trigger); down = auto (redraws anyway after 40 ms with no trigger).</td></tr>
+      <tr><td class="k">SW4</td><td>×0.1 probe. Up = everything shown ×10: voltage axis 0–40 V, the <code>T</code> tag, HEX. Also sets GPIO_1[33] high.</td></tr>
+      <tr><td class="k">SW5</td><td>What KEY3/KEY2 adjust. Up = the DAC level (HEX5 shows <code>d</code>); down = the trigger level (HEX5 shows <code>t</code>).</td></tr>
+      <tr><td class="k">SW7–6</td><td>PWM DAC output on GPIO_1[35]: <code>00</code> off, <code>01</code> DC at the DAC level, <code>10</code> 1 kHz square, <code>11</code> triangle.</td></tr>
+      <tr><td class="k">SW8</td><td>Not used while SW9 is down.</td></tr>
+      <tr><td class="k">SW9</td><td>Down = this page.</td></tr>
+    </table></div>
+    <h3>Keys, LEDs and HEX on this page</h3>
+    <ul>
+      <li><b>KEY3 / KEY2:</b> trigger level (or DAC level with SW5 up) up / down 32 mV, hold to repeat.</li>
+      <li><b>KEY1:</b> force a capture now (only while it's waiting for a trigger). <b>KEY0:</b> reset (both designs).</li>
+      <li><b>LEDs:</b> LEDR0 test triangle on · LEDR1 hold · LEDR2 waiting for a trigger · LEDR3 triggered · LEDR4 probe · LEDR5 SW5 · LEDR9 PWM output. LEDR8–6 off.</li>
+      <li><b>HEX:</b> <code>t</code> + trigger level in mV, or <code>d</code> + DAC level in mV with SW5 up. (HEX always shows mine, on every page.)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Page B: my partner's main switches</h2><span class="tag partner">partner's</span><span class="how">SW9 up, SW8 down</span></div>
+    <p>These are my partner's SW7–0, in exactly the same places as on their own board.</p>
+    <div class="board">
+      <div class="sw sel up"><span class="n">SW9</span><span class="lever"></span><span class="f">up = partner</span></div>
+      <div class="sw sel down"><span class="n">SW8</span><span class="lever"></span><span class="f">down = this page</span></div>
+      <div class="sw partner any"><span class="n">SW7</span><span class="lever"></span><span class="f">up: live<br>down: one-shot</span></div>
+      <div class="sw partner any"><span class="n">SW6</span><span class="lever"></span><span class="f">pan bit 4<br>(×2048)</span></div>
+      <div class="sw partner any"><span class="n">SW5</span><span class="lever"></span><span class="f">pan bit 3<br>(×1024)</span></div>
+      <div class="sw partner any"><span class="n">SW4</span><span class="lever"></span><span class="f">pan bit 2<br>(×512)</span></div>
+      <div class="sw partner any"><span class="n">SW3</span><span class="lever"></span><span class="f">pan bit 1<br>(×256)</span></div>
+      <div class="sw partner any"><span class="n">SW2</span><span class="lever"></span><span class="f">pan bit 0<br>(×128)</span></div>
+      <div class="sw partner any"><span class="n">SW1</span><span class="lever"></span><span class="f">zoom, high bit</span></div>
+      <div class="sw partner any"><span class="n">SW0</span><span class="lever"></span><span class="f">zoom, low bit</span></div>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>Switch</th><th>What it does</th></tr>
+      <tr><td class="k">SW1–0</td><td>Zoom: <code>00</code> 1×, <code>01</code> 2×, <code>10</code> 4×, <code>11</code> 8× (each sample drawn 1, 2, 4 or 8 pixels wide).</td></tr>
+      <tr><td class="k">SW6–2</td><td>Pan: a 5-bit number × 128 samples, where the screen starts inside the 8192-sample capture (0 … 3968).</td></tr>
+      <tr><td class="k">SW7</td><td>Up = live: re-arms about 60 times a second. Down = one-shot: arms once per KEY1 press.</td></tr>
+      <tr><td class="k">SW8</td><td>Down = this page.</td></tr>
+      <tr><td class="k">SW9</td><td>Up = my partner's switches.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Page C: my partner's two extra switches</h2><span class="tag partner">partner's</span><span class="how">SW9 up, SW8 up</span></div>
+    <p>My partner's design uses its own SW9 and SW8 too, but those are taken by page selection, so they move to SW1 and SW0 here.</p>
+    <div class="board">
+      <div class="sw sel up"><span class="n">SW9</span><span class="lever"></span><span class="f">up = partner</span></div>
+      <div class="sw sel up"><span class="n">SW8</span><span class="lever"></span><span class="f">up = this page</span></div>
+      <div class="sw unused any"><span class="n">SW7</span><span class="lever"></span><span class="f">not used</span></div>
+      <div class="sw unused any"><span class="n">SW6</span><span class="lever"></span><span class="f">not used</span></div>
+      <div class="sw unused any"><span class="n">SW5</span><span class="lever"></span><span class="f">not used</span></div>
+      <div class="sw unused any"><span class="n">SW4</span><span class="lever"></span><span class="f">not used</span></div>
+      <div class="sw unused any"><span class="n">SW3</span><span class="lever"></span><span class="f">not used</span></div>
+      <div class="sw unused any"><span class="n">SW2</span><span class="lever"></span><span class="f">not used</span></div>
+      <div class="sw partner any"><span class="n">SW1</span><span class="lever"></span><span class="f">their SW9:<br>up: test signals<br>down: GPIO_0</span></div>
+      <div class="sw partner any"><span class="n">SW0</span><span class="lever"></span><span class="f">their SW8:<br>up: 10 MSPS<br>down: 50 MSPS</span></div>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>Switch</th><th>What it does</th></tr>
+      <tr><td class="k">SW0</td><td>(Their SW8) sample rate. Up = 10 MSPS; down = 50 MSPS.</td></tr>
+      <tr><td class="k">SW1</td><td>(Their SW9) input. Up = their 8 internal test signals; down = the 8 probes on GPIO_0[7:0].</td></tr>
+      <tr><td class="k">SW7–2</td><td>Not used on this page.</td></tr>
+    </table></div>
+    <h3>Keys and LEDs on pages B and C (same on both)</h3>
+    <ul>
+      <li><b>KEY3 / KEY2:</b> move the yellow cursor right / left across the lanes (hold to repeat, about 200 pixels a second). It starts in the middle (column 320).</li>
+      <li><b>KEY1:</b> arm one capture (only when SW7 on page B is down). <b>KEY0:</b> reset (both designs).</li>
+      <li><b>LEDs:</b> LEDR7–0 = the 8 channels under the cursor (LEDR7 = D7 … LEDR0 = D0) · LEDR8 busy · LEDR9 done.</li>
+      <li><b>Trigger:</b> their design always triggers on a <b>rising edge on D0</b> (no switch changes it). Until D0 rises it waits (LEDR8 on), and live mode can't restart it from there; only KEY0 does.</li>
+      <li><b>10 MSPS + test signals never triggers:</b> their D0 test signal is 10 MHz, exactly the 10 MSPS sample rate, so every sample of D0 reads the same and never rises. Use 50 MSPS (page C SW0 down) with the test signals.</li>
+      <li><b>Pan range:</b> pan goes up to 31 × 128 = 3968, so at 1× zoom the screen reaches sample 4607; the rest of the 8192-sample capture is only reachable by zooming.</li>
+      <li><b>HEX:</b> still mine (their design doesn't use HEX).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Before and after: where every switch went</h2>
+    <div class="grid2">
+      <div>
+        <h3><span class="tag mine">mine</span> on its own vs. now</h3>
+        <div class="scroll"><table>
+          <tr><th>On my own build</th><th>Integrated</th><th></th></tr>
+          <tr><td>SW0 test triangle</td><td>SW9 down, SW0</td><td class="same">same</td></tr>
+          <tr><td>SW1 hold</td><td>SW9 down, SW1</td><td class="same">same</td></tr>
+          <tr><td>SW2 falling slope</td><td>SW9 down, SW2</td><td class="same">same</td></tr>
+          <tr><td>SW3 normal mode</td><td>SW9 down, SW3</td><td class="same">same</td></tr>
+          <tr><td>SW4 ×0.1 probe</td><td>SW9 down, SW4</td><td class="same">same</td></tr>
+          <tr><td>SW5 keys → DAC</td><td>SW9 down, SW5</td><td class="same">same</td></tr>
+          <tr><td>SW7–6 DAC mode</td><td>SW9 down, SW7–6</td><td class="same">same</td></tr>
+          <tr><td>SW8, SW9 not used</td><td>(page selection)</td><td class="same">—</td></tr>
+        </table></div>
+        <p class="board-note">Milestone 2 (<code>scope_m2.sof</code>) also had SW9 = show the live reading on HEX; the final version doesn't have it.</p>
+      </div>
+      <div>
+        <h3><span class="tag partner">partner's</span> on its own vs. now</h3>
+        <div class="scroll"><table>
+          <tr><th>On their own build</th><th>Integrated</th><th></th></tr>
+          <tr><td>SW1–0 zoom</td><td>SW9 up, SW8 down, SW1–0</td><td class="same">same</td></tr>
+          <tr><td>SW6–2 pan</td><td>SW9 up, SW8 down, SW6–2</td><td class="same">same</td></tr>
+          <tr><td>SW7 live</td><td>SW9 up, SW8 down, SW7</td><td class="same">same</td></tr>
+          <tr><td>SW8 rate</td><td>SW9 up, SW8 up, <b>SW0</b></td><td class="moved">moved</td></tr>
+          <tr><td>SW9 test signals</td><td>SW9 up, SW8 up, <b>SW1</b></td><td class="moved">moved</td></tr>
+          <tr><td>Cursor (new in their renderer, not wired to anything in their own top yet)</td><td>SW9 up, <b>KEY3 / KEY2</b>; byte under it on LEDR7–0</td><td class="moved">added</td></tr>
+          <tr><td>LEDR1–0 capture state</td><td>dropped for the cursor byte; LEDR8 busy / LEDR9 done still show progress</td><td class="moved">changed</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Rules that apply on every page</h2>
+    <ul>
+      <li><b>Flip, don't just look:</b> a setting changes only when its switch is flipped while it belongs to that side. A switch can be physically up while its setting is off (for example after moving SW9, or after KEY0). Flip it down and up again to make them agree.</li>
+      <li><b>Power-up and KEY0:</b> every setting on both sides starts off, whatever the switches show.</li>
+      <li><b>Moving SW9 with a key held:</b> KEY3–1 are ignored by both sides until you let go of all of them, so a held key doesn't count as a new press on the other side.</li>
+      <li><b>LEDs</b> show the side SW9 picks; there are no LEDs for my partner's stored switch settings. <b>HEX</b> always shows my trigger or DAC level.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Quick start</h2>
+    <ol>
+      <li>Program <code>output_files/analyzer.sof</code>, all switches down, press KEY0.</li>
+      <li><b>My scope:</b> SW9 down. Flip SW0 up (test triangle), then SW3 up (normal). The triangle sits still, crossing the trigger line on the 0 µs marker.</li>
+      <li><b>Partner's input:</b> SW9 up, SW8 up. Flip SW1 up (their test signals).</li>
+      <li><b>Partner's live view:</b> SW8 down (SW9 still up). Flip SW7 up. The 8 lanes fill in at the top of the screen.</li>
+      <li>Back to mine any time: SW9 down. Everything stays as you left it on both sides.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
